@@ -1,0 +1,48 @@
+# Environment
+predigle-env/
+venv/
+env/
+*.egg-info/
+
+# Node modules (if exists)
+node_modules/
+clinical_extractor_ui/node_modules/
+
+# Database files
+*.db
+*.sqlite
+test_*.db
+temp_*.db
+
+# Output files
+temp_*.json
+temp_*.txt
+output_by_scenario/
+
+# Logs
+logs/
+*.log
+
+# Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test outputs
+test_pdfs/
