@@ -17,6 +17,14 @@ try:
 except ImportError:
     TRANSFER_LEARNING_AVAILABLE = False
 
+try:
+    from phase3_tab import Phase3Tab
+    from synthetic_data_creator.rag_synthetic_lookup import RAGSyntheticLookup
+    from patient_database import PatientDatabase
+    PHASE3_AVAILABLE = True
+except ImportError:
+    PHASE3_AVAILABLE = False
+
 class ClinicalExtractorApp:
     def __init__(self, root):
         self.root = root
@@ -113,6 +121,15 @@ class ClinicalExtractorApp:
         # Tab 2: Transfer Learning RAG (if available)
         if TRANSFER_LEARNING_AVAILABLE:
             TransferLearningTab(self.notebook)
+        
+        # Tab 3: Phase 3 - RAG Error Detection (if available)
+        if PHASE3_AVAILABLE:
+            try:
+                rag_lookup = RAGSyntheticLookup()
+                patient_db = PatientDatabase()
+                Phase3Tab(self.notebook, rag_lookup, patient_db)
+            except Exception as e:
+                self.logger.warning(f"Phase 3 tab not available: {str(e)}")
         
         # Status label (outside notebook)
         self.status_label = tk.Label(self.root, text="", font=("Arial", 10), fg="blue")
