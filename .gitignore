@@ -12,11 +12,10 @@ clinical_extractor_ui/node_modules/
 *.db
 *.sqlite
 test_*.db
-temp_*.db
+temp_test.db
+temp_audit*
 
-# Output files
-temp_*.json
-temp_*.txt
+# Output files (but keep temp_UI source)
 output_by_scenario/
 
 # Logs
